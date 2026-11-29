@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FreireAlexander/Zero_Design_Standard/schemas/dictionary.schema.json",
+  "title": "Zero dictionary",
+  "description": "Single source of truth for names: roots, readable and short forms, states, Civil 3D codes and links to WBS, property sets and cost items. Layers and style names are generated from it.",
+  "type": "object",
+  "required": ["schema_version", "config", "states", "roots"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "config": { "$ref": "#/$defs/config" },
+    "states": {
+      "description": "Lifecycle states, appended as the last modifier of a readable name. No state = new design.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/state" }
+    },
+    "roots": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/root" }
+    }
+  },
+  "$defs": {
+    "label": {
+      "description": "Text per language (ISO 639-1 keys).",
+      "type": "object",
+      "patternProperties": { "^[a-z]{2}$": { "type": "string", "minLength": 1 } },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "config": {
+      "type": "object",
+      "required": ["prefix", "language", "separators"],
+      "additionalProperties": false,
+      "properties": {
+        "prefix": {
+          "description": "Organization prefix for layers and styles, e.g. ZERO_.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]{1,8}_$"
+        },
+        "language": {
+          "description": "Language of the readable forms (vocabulary).",
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
+        },
+        "separators": {
+          "type": "object",
+          "required": ["segment", "specification", "modifier"],
+          "additionalProperties": false,
+          "properties": {
+            "segment": { "const": "_" },
+            "specification": { "const": "-" },
+            "modifier": { "const": "--" }
+          }
+        },
+        "sketch_style_prefix": {
+          "description": "Style names starting with this are working (sketch) styles; flagged before delivery.",
+          "type": "string",
+          "default": "_"
+        },
+        "null_style_name": {
+          "description": "Style that displays nothing; present for every object type. Convention: double underscore (e.g. __Empty) so it is listed first in Civil 3D drop-downs; it is the only underscore style allowed in delivery.",
+          "pattern": "^__[^_].*$",
+          "type": "string"
+        },
+        "wbs_catalog": {
+          "description": "Relative path of the WBS catalog file the roots refer to (optional).",
+          "type": "string"
+        },
+        "short_form": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "wbs_levels": {
+              "description": "WBS levels that build the short form, in order.",
+              "type": "array",
+              "items": { "enum": ["discipline", "subdiscipline", "category", "element", "type"] },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "joiner": { "type": "string", "default": "-" }
+          }
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": ["code", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "label": { "$ref": "#/$defs/label" }
+      }
+    },
+    "root": {
+      "type": "object",
+      "required": ["id", "readable", "kind", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable key, never shown to users and never renamed.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "readable": {
+          "description": "Root of the readable form in the configured language. Spaces allowed; separators (_ and -) and forbidden layer characters are not.",
+          "type": "string",
+          "pattern": "^[^<>/\\\\\":;?*|,='\\[\\]~_-]+$"
+        },
+        "labels": { "$ref": "#/$defs/label" },
+        "kind": {
+          "description": "physical: built element with quantities; design: Civil 3D design object (alignment, profile, surface); annotation: labels, tables, markers.",
+          "enum": ["physical", "design", "annotation"]
+        },
+        "wbs_path": {
+          "description": "Path in the WBS catalog. Null when the root has no WBS (design objects, or gaps in the WBS).",
+          "type": ["string", "null"],
+          "pattern": "^[A-Z0-9]+(/[A-Z0-9]+)*$"
+        },
+        "short": {
+          "description": "Explicit short form. Leave null to derive it from wbs_path; required for roots without WBS.",
+          "type": ["string", "null"],
+          "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$"
+        },
+        "states_allowed": {
+          "description": "State codes this root may carry. Null = all states.",
+          "type": ["array", "null"],
+          "items": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "uniqueItems": true
+        },
+        "parts": {
+          "description": "Sub-segments that may follow the root, e.g. Label.",
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "civil3d": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "object_types": {
+              "type": "array",
+              "items": {
+                "enum": ["Alignment", "Profile", "ProfileView", "Surface", "Corridor", "CorridorShape", "CorridorLink",
+                         "FeatureLine", "Grading", "PipeNetwork", "Pipe", "Structure", "PressureNetwork",
+                         "SampleLine", "SectionView", "Point", "Parcel", "Assembly", "Subassembly", "Label", "Other"]
+              },
+              "uniqueItems": true
+            },
+            "codes": {
+              "description": "Subassembly point/link/shape codes. No spaces, case-sensitive.",
+              "type": "array",
+              "items": { "type": "string", "pattern": "^[A-Za-z0-9_]+$" },
+              "uniqueItems": true
+            }
+          }
+        },
+        "pset": {
+          "description": "Property set values to write on the object (filled when the PSET draft is available).",
+          "type": "object"
+        },
+        "cost_item": {
+          "description": "Link to the cost estimating item (e.g. a bill-of-quantities code).",
+          "type": ["string", "null"]
+        },
+        "legacy_layers": {
+          "description": "Old layer names that map to this root (migration).",
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": ["draft", "review", "approved", "deprecated"]
+        },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "wbs_path": { "type": "null" } } },
+          "then": { "required": ["short"], "properties": { "short": { "type": "string" } } }
+        }
+      ]
+    }
+  }
+}

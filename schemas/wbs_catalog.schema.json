@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FreireAlexander/Zero_Design_Standard/schemas/wbs_catalog.schema.json",
+  "title": "WBS catalog",
+  "description": "Normalized Work Breakdown Structure tree produced by the WBS importer. Generated file: do not edit by hand; fix the source spreadsheet or the mapping overrides instead.",
+  "type": "object",
+  "required": ["schema_version", "source", "levels", "nodes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "source": {
+      "type": "object",
+      "required": ["file", "sha256", "sheet", "imported_at"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "sheet": { "type": "string" },
+        "imported_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "levels": {
+      "type": "array",
+      "items": { "enum": ["discipline", "subdiscipline", "category", "element", "type"] },
+      "uniqueItems": true
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["path", "level", "code", "parent", "inference"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Unique slash-separated code path from the discipline down, e.g. RD/HRD/CRB/GEN.",
+          "type": "string",
+          "pattern": "^[A-Z0-9]+(/[A-Z0-9]+)*(~r\\d+)?$"
+        },
+        "level": { "enum": ["discipline", "subdiscipline", "category", "element", "type"] },
+        "code": { "type": "string", "pattern": "^[A-Z0-9]+$" },
+        "description": { "type": ["string", "null"] },
+        "parent": { "type": ["string", "null"] },
+        "row": { "type": "integer", "minimum": 1 },
+        "inference": {
+          "description": "How the parent link was obtained. Anything other than root/formula/block needs human review.",
+          "enum": ["root", "block", "formula", "sequence", "same_row", "default", "override"]
+        },
+        "flags": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

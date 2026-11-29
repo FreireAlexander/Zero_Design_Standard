@@ -1,0 +1,24 @@
+{
+  "sheet": "WBS",
+  "first_row": 10,
+  "last_row": null,
+  "placeholders": ["---", "--", "X", "N/A"],
+  "levels": {
+    "discipline":    {"code": "B", "desc": "C"},
+    "subdiscipline": {"code": "D", "desc": "E"},
+    "category":      {"code": "G", "desc": "H"},
+    "element":       {"code": "J", "desc": "K"},
+    "type":          {"code": "L", "desc": "M"}
+  },
+  "parent_links": {
+    "category": {"column": "F", "ref_column": "D", "skip_in_sequence": []},
+    "element":  {"column": "I", "ref_column": "G"}
+  },
+  "legend": [
+    {"cell": "A3", "flag": "shared"},
+    {"cell": "A4", "flag": "to_review"}
+  ],
+  "overrides": {
+    "RD/HRD/GTR/GRT": "DR/SWR/MHL"
+  }
+}

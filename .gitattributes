@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+# Windows-only scripts and solution files keep CRLF
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.sln  text eol=crlf
+
+# Binary
+*.dwg  binary
+*.dwt  binary
+*.dll  binary
+*.pkt  binary
+*.xlsx binary
+*.png  binary
+*.jpg  binary
+*.pdf  binary

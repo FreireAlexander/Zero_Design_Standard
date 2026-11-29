@@ -1,0 +1,53 @@
+# --- OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# --- Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# --- .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.rsuser
+*.nupkg
+TestResults/
+publish/
+
+# --- AutoCAD / Civil 3D working files
+*.bak
+*.sv$
+*.dwl
+*.dwl2
+*.err
+*.log
+plot.log
+*.ac$
+*.tmp
+
+# --- Private data (never commit organization data)
+private/
+*.private.json
+*.local.json
+*_catalog.*.json
+!schemas/*.schema.json
+*.xlsx
+!examples/**/*.xlsx
+
+# --- Generated reports
+reports/

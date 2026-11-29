@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1.0",
+  "config": {
+    "prefix": "ZERO_",
+    "language": "en",
+    "separators": { "segment": "_", "specification": "-", "modifier": "--" },
+    "sketch_style_prefix": "_",
+    "null_style_name": "__Empty",
+    "short_form": { "wbs_levels": ["discipline", "category", "element", "type"], "joiner": "-" }
+  },
+  "states": [
+    { "code": "EXI", "label": { "en": "Existing" } },
+    { "code": "DEM", "label": { "en": "Demolition" } }
+  ],
+  "roots": [
+    { "id": "alignment", "readable": "Alignment", "kind": "design", "wbs_path": null, "short": "DS-ALN", "civil3d": { "object_types": ["Alignment"] }, "parts": ["Label"], "status": "draft" },
+    { "id": "curb", "readable": "Curb", "kind": "physical", "wbs_path": "RD/CRB/GEN", "civil3d": { "object_types": ["CorridorShape", "FeatureLine"], "codes": ["CurbTop", "CurbDatum"] }, "states_allowed": ["EXI", "DEM"], "status": "draft" },
+    { "id": "manhole", "readable": "Manhole", "kind": "physical", "wbs_path": "DR/MHL/GEN", "civil3d": { "object_types": ["Structure"] }, "status": "draft" }
+  ]
+}
