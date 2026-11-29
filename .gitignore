@@ -48,6 +48,7 @@ private/
 !schemas/*.schema.json
 *.xlsx
 !examples/**/*.xlsx
+!templates/*.xlsx
 
 # --- Generated reports
 reports/
