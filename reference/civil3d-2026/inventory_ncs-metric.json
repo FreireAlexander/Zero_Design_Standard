@@ -1,0 +1,1600 @@
+{
+  "source": {
+    "drawing": "Drawing1.dwg",
+    "acad_version": "25.1.0.0",
+    "exported_at": "2026-11-29T15:50:03",
+    "tool": "zero_inventory 0.1.2"
+  },
+  "civil3d": {
+    "Styles/AlignmentDesignCheckSets": [
+      "Basic"
+    ],
+    "Styles/AlignmentStyles": [
+      "Basic",
+      "Existing",
+      "Intersection Basic",
+      "Layout",
+      "Offsets",
+      "Proposed"
+    ],
+    "Styles/AssemblyStyles": [
+      "Basic"
+    ],
+    "Styles/BandStyles/ProfileViewHorizontalGeometryBandStyles": [
+      "Curvature",
+      "Geometry"
+    ],
+    "Styles/BandStyles/ProfileViewPipeNetworkBandStyles": [
+      "Invert Elevations",
+      "Pipe Data",
+      "Rim Elevations",
+      "Structure Stations"
+    ],
+    "Styles/BandStyles/ProfileViewProfileDataBandStyles": [
+      "Cut Data",
+      "Elevations and Stations",
+      "Empty Band - Bottom",
+      "Empty Band - Top",
+      "Fill Data",
+      "Land Desktop Existing and Design Elevations",
+      "Land Desktop Left Sampling",
+      "Land Desktop Right Sampling",
+      "Profile Data",
+      "Stations"
+    ],
+    "Styles/BandStyles/ProfileViewSectionalDataBandStyles": [
+      "Sample Line Name and Distance"
+    ],
+    "Styles/BandStyles/ProfileViewSuperElevationBandStyles": [
+      "Divided with Two Crowns - No Shoulders",
+      "Divided with Two Crowns and Shoulders",
+      "Undivided - No Shoulders",
+      "Undivided with Shoulders"
+    ],
+    "Styles/BandStyles/ProfileViewVerticalGeometryBandStyles": [
+      "Geometry"
+    ],
+    "Styles/BandStyles/SectionViewSectionDataBandStyles": [
+      "EG Elevations",
+      "FG Elevations",
+      "LDT EG Elevation",
+      "Offsets",
+      "Offsets Horizontal"
+    ],
+    "Styles/BandStyles/SectionViewSegmentsBandStyles": [
+      "Segment Length"
+    ],
+    "Styles/BuildingSiteStyles": [
+      "Basic"
+    ],
+    "Styles/CantViewStyles": [
+      "Railways",
+      "Standard"
+    ],
+    "Styles/CatchmentStyles": [
+      "Standard"
+    ],
+    "Styles/CodeSetStyles": [
+      "All Codes",
+      "All Codes - No Display",
+      "All Codes with Hatching",
+      "All Codes with No Shading",
+      "Basic",
+      "Codes with Labels",
+      "View-Edit",
+      "View-Edit with Shading"
+    ],
+    "Styles/CorridorStyles": [
+      "Basic"
+    ],
+    "Styles/FeatureLineStyles": [
+      "Basic",
+      "Basic Feature Line",
+      "Center Rail Line",
+      "Corridor Crown",
+      "Corridor Curb Line",
+      "Corridor Daylight",
+      "Corridor Daylight - Subgrade",
+      "Corridor Daylight Line - Cut",
+      "Corridor Daylight Line - Fill",
+      "Corridor Ditch",
+      "Corridor Edge of Paved Shoulder",
+      "Corridor Edge of Travel Way",
+      "Corridor Edge of Unpaved Shoulder",
+      "Corridor Flowline",
+      "Corridor Grading",
+      "Corridor Hinge - Cut Slope",
+      "Corridor Hinge - Fill Slope",
+      "Corridor Hinge - Top Slope",
+      "Corridor Lane Break",
+      "Corridor SubLayer - Feature Line",
+      "Corridor Top Soil - Feature Line",
+      "Grading Daylight",
+      "Grading Ditch",
+      "Platform Edge",
+      "Standard",
+      "Top Rail Line"
+    ],
+    "Styles/GradingCriteriaSets": [
+      "Basic Set"
+    ],
+    "Styles/GradingStyles": [
+      "Cut Slope Display",
+      "Fill Slope Display",
+      "Residential Grading Display"
+    ],
+    "Styles/GroupPlotStyles": [
+      "Basic"
+    ],
+    "Styles/InterferenceStyles": [
+      "Basic"
+    ],
+    "Styles/IntersectionStyles": [
+      "Basic"
+    ],
+    "Styles/LabelSetStyles/AlignmentLabelSetStyles": [
+      {
+        "name": "_No Labels",
+        "children": []
+      },
+      {
+        "name": "All Labels",
+        "children": []
+      },
+      {
+        "name": "Major and Minor only",
+        "children": []
+      },
+      {
+        "name": "Major Minor and Geometry Points",
+        "children": []
+      },
+      {
+        "name": "Major Minor H+V Geometry and Superelevation Points",
+        "children": []
+      },
+      {
+        "name": "Major Minor H+V Geometry Points",
+        "children": []
+      }
+    ],
+    "Styles/LabelSetStyles/ProfileLabelSetStyles": [
+      {
+        "name": "_No Labels",
+        "children": []
+      },
+      {
+        "name": "Complete Label Set",
+        "children": []
+      }
+    ],
+    "Styles/LabelSetStyles/SectionLabelSetStyles": [
+      {
+        "name": "_No Labels",
+        "children": []
+      },
+      {
+        "name": "Corridor Point Labels",
+        "children": []
+      },
+      {
+        "name": "EG Section Labels",
+        "children": []
+      },
+      {
+        "name": "FG Section Labels",
+        "children": []
+      },
+      {
+        "name": "Major and Minor Offsets",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/CantCriticalPointsLabelStyles": [
+      {
+        "name": "Cant Critical Points",
+        "children": []
+      },
+      {
+        "name": "Cant Symbols",
+        "children": []
+      },
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/CurveLabelStyles": [
+      {
+        "name": "Delta over Length & Radius",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/DesignSpeedLabelStyles": [
+      {
+        "name": "Station over Speed",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/GeometryPointLabelStyles": [
+      {
+        "name": "Perpendicular with Tick and Line",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/LineLabelStyles": [
+      {
+        "name": "Bearing over Distance",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/MajorStationLabelStyles": [
+      {
+        "name": "Parallel with Tick",
+        "children": []
+      },
+      {
+        "name": "Perpendicular with Line",
+        "children": []
+      },
+      {
+        "name": "Perpendicular with Tick",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/MinorStationLabelStyles": [
+      {
+        "name": "Tick",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/PointOfIntersectionLabelStyles": [
+      {
+        "name": "Line In-PI Marker-Line Out-25% Length",
+        "children": []
+      },
+      {
+        "name": "PI Index-PI E.N.-Above",
+        "children": []
+      },
+      {
+        "name": "PI Index-PI E.N.-Below",
+        "children": []
+      },
+      {
+        "name": "PI Index-PI E.N.-Curve & Spiral Data-Above",
+        "children": []
+      },
+      {
+        "name": "PI Index-PI E.N.-Curve & Spiral Data-Below",
+        "children": []
+      },
+      {
+        "name": "PI Index-PI E.N.-Curve Data-Below",
+        "children": []
+      },
+      {
+        "name": "PI Index-PI E.N.-Curvel Data-Above",
+        "children": []
+      },
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/SpiralLabelStyles": [
+      {
+        "name": "Length Station and A Value",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/StationEquationLabelStyles": [
+      {
+        "name": "Station Ahead & Back",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/StationOffsetLabelStyles": [
+      {
+        "name": "Station and Offset",
+        "children": []
+      },
+      {
+        "name": "Station Offset and Coordinates",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/SuperelevationCriticalPointsLabelStyles": [
+      {
+        "name": "Basic",
+        "children": []
+      },
+      {
+        "name": "Critical Points",
+        "children": []
+      },
+      {
+        "name": "Superelevation Symbols",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/TangentIntersectionLabelStyles": [
+      {
+        "name": "Station",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/VerticalGeometryPointLabelStyles": [
+      {
+        "name": "Code and Station",
+        "children": []
+      },
+      {
+        "name": "High Point",
+        "children": []
+      },
+      {
+        "name": "Low Point",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/CatchmentLabelStyles/AreaLabelStyles": [
+      {
+        "name": "Name Area and Properties",
+        "children": []
+      },
+      {
+        "name": "Name Only",
+        "children": []
+      },
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/CatchmentLabelStyles/FlowSegmentLabelStyles": [
+      {
+        "name": "Flow Type Length and Slope",
+        "children": []
+      },
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralCurveLabelStyles": [
+      {
+        "name": "Distance Only",
+        "children": []
+      },
+      {
+        "name": "Distance over Radius",
+        "children": []
+      },
+      {
+        "name": "Distance-Radius and Delta",
+        "children": []
+      },
+      {
+        "name": "Grade Only",
+        "children": []
+      },
+      {
+        "name": "Grade over Distance",
+        "children": []
+      },
+      {
+        "name": "Radius Only",
+        "children": []
+      },
+      {
+        "name": "Slope Only",
+        "children": []
+      },
+      {
+        "name": "Slope over Distance",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralLineLabelStyles": [
+      {
+        "name": "Bearing and Distance",
+        "children": []
+      },
+      {
+        "name": "Bearing Only",
+        "children": []
+      },
+      {
+        "name": "Bearing over Distance",
+        "children": []
+      },
+      {
+        "name": "Distance Only",
+        "children": []
+      },
+      {
+        "name": "Geodetic Azimuth over Distance",
+        "children": []
+      },
+      {
+        "name": "Geodetic Bearing over Distance",
+        "children": []
+      },
+      {
+        "name": "Grade Only",
+        "children": []
+      },
+      {
+        "name": "Grade over Distance",
+        "children": []
+      },
+      {
+        "name": "Grid Azimuth over Distance",
+        "children": []
+      },
+      {
+        "name": "Grid Bearing over Distance",
+        "children": []
+      },
+      {
+        "name": "Slope Only",
+        "children": []
+      },
+      {
+        "name": "Slope over Distance",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralLinkLabelStyles": [
+      {
+        "name": "Flat Grades",
+        "children": []
+      },
+      {
+        "name": "Steep Grades",
+        "children": []
+      },
+      {
+        "name": "View-Edit Sections",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralMarkerLabelStyles": [
+      {
+        "name": "Offset Elevation",
+        "children": []
+      },
+      {
+        "name": "View-Edit",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralNoteLabelStyles": [
+      {
+        "name": "General Note",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralShapeLabelStyles": [
+      {
+        "name": "Pavement Structure",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/IntersectionLabelStyles/LocationLabelStyles": [
+      {
+        "name": "Basic",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/MatchLineLabelStyles/LeftLabelStyles": [
+      {
+        "name": "Basic Left",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/MatchLineLabelStyles/RightLabelStyles": [
+      {
+        "name": "Basic Right",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ParcelLabelStyles/AreaLabelStyles": [
+      {
+        "name": "Name Area & Perimeter",
+        "children": []
+      },
+      {
+        "name": "Name Square meter & Acres",
+        "children": []
+      },
+      {
+        "name": "Parcel Name",
+        "children": []
+      },
+      {
+        "name": "Parcel Number",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ParcelLabelStyles/CurveLabelStyles": [
+      {
+        "name": "Delta over Length and Radius",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ParcelLabelStyles/LineLabelStyles": [
+      {
+        "name": "(Span)  Bearing and Distance with Crows Feet",
+        "children": []
+      },
+      {
+        "name": "Bearing over Distance",
+        "children": []
+      },
+      {
+        "name": "Iron Pipe Node Label",
+        "children": []
+      },
+      {
+        "name": "Overall Distance and Bearing",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/PipeLabelStyles/CrossProfileLabelStyles": [
+      {
+        "name": "Name Only",
+        "children": []
+      },
+      {
+        "name": "Name Station and Top-Bottom Elevations",
+        "children": []
+      },
+      {
+        "name": "Null",
+        "children": []
+      },
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/PipeLabelStyles/CrossSectionLabelStyles": [
+      {
+        "name": "_No Labels",
+        "children": []
+      },
+      {
+        "name": "Name Only",
+        "children": []
+      },
+      {
+        "name": "Null",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/PipeLabelStyles/PlanProfileLabelStyles": [
+      {
+        "name": "Name Only",
+        "children": []
+      },
+      {
+        "name": "Null",
+        "children": []
+      },
+      {
+        "name": "Plan_Length Description and Slope",
+        "children": []
+      },
+      {
+        "name": "Profile_Length Description and Slope",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/PointLabelStyles/LabelStyles": [
+      {
+        "name": "Description Only",
+        "children": []
+      },
+      {
+        "name": "Elevation and Description",
+        "children": []
+      },
+      {
+        "name": "Elevation Only",
+        "children": []
+      },
+      {
+        "name": "Northing and Easting",
+        "children": []
+      },
+      {
+        "name": "Point Number Only",
+        "children": []
+      },
+      {
+        "name": "Point# and Description",
+        "children": []
+      },
+      {
+        "name": "Point#-Elevation-Description",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/CurveLabelStyles": [
+      {
+        "name": "Crest and Sag",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/GradeBreadLabelStyles": [
+      {
+        "name": "Station over Elevation",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/GradeBreakLabelStyles": [
+      {
+        "name": "Station over Elevation",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/HorizontalGeometryPointLabelStyles": [
+      {
+        "name": "Horizontal Geometry Station",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/LineLabelStyles": [
+      {
+        "name": "Percent Grade",
+        "children": []
+      },
+      {
+        "name": "Slope 1 in X",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/MajorStationLabelStyles": [
+      {
+        "name": "Perpendicular with Tick",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/MinorStationLabelStyles": [
+      {
+        "name": "Perpendicular with Tick",
+        "children": []
+      },
+      {
+        "name": "Tick Only",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileViewLabelStyles/DepthLabelStyles": [
+      {
+        "name": "Depth",
+        "children": []
+      },
+      {
+        "name": "Grade %",
+        "children": []
+      },
+      {
+        "name": "Slope 1 in X",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileViewLabelStyles/StationElevationLabelStyles": [
+      {
+        "name": "Station and Elevation",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProjectionLabelStyles/ProfileViewProjectionLabelStyles": [
+      {
+        "name": "Basic",
+        "children": []
+      },
+      {
+        "name": "Projection Dimension Above",
+        "children": []
+      },
+      {
+        "name": "Projection Dimension Below",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProjectionLabelStyles/SectionViewProjectionLabelStyles": [
+      {
+        "name": "Projection Dimension Above",
+        "children": []
+      },
+      {
+        "name": "Projection Dimension Below",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SampleLineLabelStyles/LabelStyles": [
+      {
+        "name": "Section Marks #-#",
+        "children": []
+      },
+      {
+        "name": "Section Name",
+        "children": []
+      },
+      {
+        "name": "Section Name and Marks",
+        "children": []
+      },
+      {
+        "name": "Section Station",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionLabelStyles/CorridorPointLabelStyles": [
+      {
+        "name": "Point Code Offset Elevation",
+        "children": []
+      },
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionLabelStyles/GradeBreakLabelStyles": [
+      {
+        "name": "EG Section Offset and Elevation",
+        "children": []
+      },
+      {
+        "name": "FG Section Offset and Elevation",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionLabelStyles/MajorOffsetLabelStyles": [
+      {
+        "name": "Offset and Elevation",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionLabelStyles/MinorOffsetLabelStyles": [
+      {
+        "name": "Offset and Elevation",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionLabelStyles/SegmentLabelStyles": [
+      {
+        "name": "Percent Grade",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionViewLabelStyles/GradeLabelStyles": [
+      {
+        "name": "Grade",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionViewLabelStyles/OffsetElevationLabelStyles": [
+      {
+        "name": "Offset over Elevation",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/StructureLabelStyles/LabelStyles": [
+      {
+        "name": "Basic",
+        "children": []
+      },
+      {
+        "name": "Data with Connected Pipes (Sanitary)",
+        "children": []
+      },
+      {
+        "name": "Data with Connected Pipes (Storm)",
+        "children": []
+      },
+      {
+        "name": "Name Only (Sanitary)",
+        "children": []
+      },
+      {
+        "name": "Name Only (Storm)",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SurfaceLabelStyles/ContourLabelStyles": [
+      {
+        "name": "Existing Labels by layer",
+        "children": []
+      },
+      {
+        "name": "Existing Major Labels",
+        "children": []
+      },
+      {
+        "name": "Existing Minor Labels",
+        "children": []
+      },
+      {
+        "name": "Proposed Labels by layer",
+        "children": []
+      },
+      {
+        "name": "Proposed Major Labels",
+        "children": []
+      },
+      {
+        "name": "Proposed Minor Labels",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SurfaceLabelStyles/SlopeLabelStyles": [
+      {
+        "name": "Percent",
+        "children": []
+      },
+      {
+        "name": "Rise over Run",
+        "children": []
+      },
+      {
+        "name": "Run over Rise",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SurfaceLabelStyles/SpotElevationLabelStyles": [
+      {
+        "name": "EL:100.00",
+        "children": []
+      },
+      {
+        "name": "Elevation Only",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SurfaceLabelStyles/WatershedLabelStyles": [
+      {
+        "name": "_No Display",
+        "children": []
+      },
+      {
+        "name": "Watershed",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ViewFrameLabelStyles/LabelStyles": [
+      {
+        "name": "Basic",
+        "children": []
+      }
+    ],
+    "Styles/LinkStyles": [
+      "_No Display",
+      "Barrier",
+      "Base",
+      "Basic",
+      "Curb - Top",
+      "Datum",
+      "Daylight",
+      "Daylight_Cut",
+      "Daylight_Fill",
+      "Grass Areas",
+      "Gravel",
+      "Lot",
+      "Mill",
+      "Pave",
+      "Pave1",
+      "Pave2",
+      "Sidewalk",
+      "Strip",
+      "SubBase",
+      "Top",
+      "Uncoded"
+    ],
+    "Styles/MarkerStyles": [
+      "_No Markers",
+      "Alignment Geometry",
+      "Basic",
+      "Basic Circle with Cross",
+      "Basic Square",
+      "Basic Triangle",
+      "Basic X",
+      "Bench Point",
+      "Catchment Discharge Point",
+      "Catchment Flow Segment Start Point",
+      "Catchment Most Distant Point",
+      "Crown",
+      "Curb",
+      "Daylight",
+      "Daylight - SubGrade",
+      "Ditch Bottom",
+      "Ditch Extents",
+      "Edge of Paved Shoulder",
+      "Edge of Travel Way",
+      "Edge of Unpaved Shoulder",
+      "Flange",
+      "Gutter",
+      "Hinge",
+      "Hydrant Elevation",
+      "Intersection Marker",
+      "Lane Break",
+      "Marked Point",
+      "PI Point",
+      "Projection in Section",
+      "Projection in Section Basic Figure",
+      "Projection in Section Buildings Figure",
+      "Projection in Section Curb Figure",
+      "Projection in Section Fences Figure",
+      "Projection in Section Road Centerline Figure",
+      "Projection in Section Treeline Figure",
+      "Sidewalk",
+      "Slope Stake - Cut",
+      "Slope Stake - Fill",
+      "SubLayer",
+      "Survey Known Point",
+      "Survey Sideshot",
+      "Survey UnKnown Point",
+      "Tree-Deciduous",
+      "Tree-Evergreen",
+      "Uncoded"
+    ],
+    "Styles/MassHaulLineStyles": [
+      "Basic"
+    ],
+    "Styles/MassHaulViewStyles": [
+      "Basic"
+    ],
+    "Styles/MatchLineStyles": [
+      "Basic"
+    ],
+    "Styles/ParcelStyles": [
+      "Basic",
+      "Open Space",
+      "Property",
+      "Road",
+      "Single-Family"
+    ],
+    "Styles/PartsListSet": [
+      "Sanitary Sewer",
+      "Standard",
+      "Storm Sewer"
+    ],
+    "Styles/PipeRuleSetStyles": [
+      "Basic"
+    ],
+    "Styles/PipeStyles": [
+      "Basic",
+      "Double Line (Sanitary)",
+      "Double Line (Storm)",
+      "Pipe Crossing Pipe (Sanitary)",
+      "Pipe Crossing Pipe (Storm)",
+      "Single Line (Sanitary)",
+      "Single Line (Storm)"
+    ],
+    "Styles/PointCloudStyles": [
+      "_No Display",
+      "Elevation Ranges",
+      "Grayscale Intensity",
+      "LIDAR Point Classification",
+      "Scaled Color Intensity - Blue",
+      "Scaled Color Intensity - Green",
+      "Scaled Color Intensity - Red",
+      "Single Color",
+      "True Color"
+    ],
+    "Styles/PointStyles": [
+      "Basic",
+      "Benchmark",
+      "Bound",
+      "Catch Basin",
+      "Drill Hole",
+      "Gas Valve",
+      "Guy Pole",
+      "Horizontal Curve Point",
+      "Hydrant (existing)",
+      "Hydrant (proposed)",
+      "Iron Pin",
+      "Sanitary Sewer Manhole",
+      "Shrub - 1.5m",
+      "Sign (single pole)",
+      "STA",
+      "Standard",
+      "Storm Sewer Manhole",
+      "Test Pit",
+      "Tree",
+      "Utility Pole",
+      "Vertical Curve Point",
+      "Water Shutoff",
+      "Water Valve",
+      "Well"
+    ],
+    "Styles/ProfileDesignCheckSets": [
+      "Basic"
+    ],
+    "Styles/ProfileStyles": [
+      "Basic",
+      "Design Profile",
+      "Existing Ground Profile",
+      "Intersection Basic",
+      "Layout",
+      "Left Sample Profile",
+      "Right Sample Profile"
+    ],
+    "Styles/ProfileViewBandSetStyles": [
+      "_No Bands",
+      "Cut and Fill",
+      "EG-FG Elevations and Stations",
+      "Land Desktop Full Band Set",
+      "Land Desktop Standard Band Set",
+      "Pipe Data",
+      "Plan Profile Sheets - Elevations and Stations",
+      "Profile Data with Geometry and Superelevation",
+      "Section Sample Lines",
+      "Stations Only"
+    ],
+    "Styles/ProfileViewStyles": [
+      "Bottom Stacked View",
+      "First View",
+      "Full Grid",
+      "Intermediate View",
+      "Land Desktop Profile View",
+      "Last View",
+      "Major Grids",
+      "Middle Stacked View",
+      "Profile View",
+      "Top Stacked View"
+    ],
+    "Styles/ProjectionStyles": [
+      "Basic",
+      "Fire Hydrant",
+      "Solids",
+      "Tree-Deciduous",
+      "Tree-Evergreen"
+    ],
+    "Styles/QuantityTakeoffCriterias": [
+      "Cut and Fill",
+      "Earthworks",
+      "Material List"
+    ],
+    "Styles/SampleLineStyles": [
+      "Road Sample Line"
+    ],
+    "Styles/SectionStyles": [
+      "Existing Ground",
+      "Finished Ground"
+    ],
+    "Styles/SectionViewBandSetStyles": [
+      "_No Bands",
+      "LDT Sections",
+      "Major Stations Offset and Elevations",
+      "Offsets Only"
+    ],
+    "Styles/SectionViewStyles": [
+      "Land Desktop Sections",
+      "Road Section"
+    ],
+    "Styles/ShapeStyles": [
+      "_No Shading",
+      "Ballast",
+      "Barrier",
+      "Base",
+      "Basic",
+      "Bridge",
+      "Concrete Hatch",
+      "Curb",
+      "Cut Material",
+      "Fill Material",
+      "Girder",
+      "Grass",
+      "Grass Hatch",
+      "Gravel",
+      "Milling",
+      "Multiple Boundary Material",
+      "No Display",
+      "Overlay",
+      "Pave",
+      "Pave Hatch",
+      "Pave1",
+      "Pave2",
+      "Rail",
+      "Sidewalk",
+      "Strip Hatch",
+      "SubBase",
+      "Uncoded"
+    ],
+    "Styles/SheetStyles": [
+      "Basic"
+    ],
+    "Styles/SlopePatternStyles": [
+      "Basic",
+      "Fixed Length",
+      "Slope Schemes"
+    ],
+    "Styles/StructureRuleSetStyles": [
+      "Basic"
+    ],
+    "Styles/StructureStyles": [
+      "Basic",
+      "Catch Basin",
+      "Flared End Section",
+      "Headwall",
+      "Null",
+      "Sanitary Sewer Manhole",
+      "Storm Sewer Manhole"
+    ],
+    "Styles/SuperelevationViewStyles": [
+      "Basic"
+    ],
+    "Styles/SurfaceStyles": [
+      "_No Display",
+      "Border Only",
+      "Contours 1m and 5m (Background)",
+      "Contours 1m and 5m (Design)",
+      "Contours 2m and 10m (Background)",
+      "Contours 2m and 10m (Design)",
+      "Contours 5m and 25m (Background)",
+      "Contours 5m and 25m (Design)",
+      "Contours and Triangles",
+      "Cut and Fill Banding 0.5m Interval (2D)",
+      "Elevation Banding (2D)",
+      "Elevation Banding 10m Interval (2D)",
+      "Elevation Banding 1m Interval (2D)",
+      "Slope Banding (2D)"
+    ],
+    "Styles/SurveyFigureStyles": [
+      "Basic",
+      "Buildings",
+      "Curb",
+      "Fences",
+      "Road Centerline",
+      "Standard",
+      "Treeline"
+    ],
+    "Styles/SurveyNetworkStyles": [
+      "Basic"
+    ],
+    "Styles/TableStyles/AlignmentCurveTableStyles": [
+      "Radius Length Chord Start and End Point"
+    ],
+    "Styles/TableStyles/AlignmentLineTableStyles": [
+      "Length Direction Start and End Point"
+    ],
+    "Styles/TableStyles/AlignmentSegmentTableStyles": [
+      "Radius Length Direction and A Value"
+    ],
+    "Styles/TableStyles/AlignmentSpiralTableStyles": [
+      "A Value Radius Length Direction Start and End Point"
+    ],
+    "Styles/TableStyles/ParcelAreaTableStyles": [
+      "Area Perimeter Length and Bearing"
+    ],
+    "Styles/TableStyles/ParcelCurveTableStyles": [
+      "Length Radius & Delta"
+    ],
+    "Styles/TableStyles/ParcelLineTableStyles": [
+      "Length & Direction"
+    ],
+    "Styles/TableStyles/ParcelSegmentTableStyles": [
+      "Length & Bearing or Delta & Radius"
+    ],
+    "Styles/TableStyles/PipeTableStyles": [
+      "Basic",
+      "Name Size Length Slope Material"
+    ],
+    "Styles/TableStyles/PointTableStyles": [
+      "Latitude and Longitude",
+      "PNEZD format"
+    ],
+    "Styles/TableStyles/QuantityTakeoffMaterialTableStyles": [
+      "Area and Volume"
+    ],
+    "Styles/TableStyles/QuantityTakeoffTotalVolumeTableStyles": [
+      "Cut and Fill"
+    ],
+    "Styles/TableStyles/SectionViewMaterialTableStyles": [
+      "Basic"
+    ],
+    "Styles/TableStyles/SectionViewTotalVolumeTableStyles": [
+      "Basic"
+    ],
+    "Styles/TableStyles/StructureTableStyles": [
+      "Basic",
+      "Structure with Pipes"
+    ],
+    "Styles/TableStyles/SurfaceContourTableStyles": [
+      "Contour"
+    ],
+    "Styles/TableStyles/SurfaceDirectionTableStyles": [
+      "Directions"
+    ],
+    "Styles/TableStyles/SurfaceElevationTableStyles": [
+      "Elevations"
+    ],
+    "Styles/TableStyles/SurfaceSlopeArrowContourTableStyles": [
+      "Slope Arrow"
+    ],
+    "Styles/TableStyles/SurfaceSlopeTableStyles": [
+      "Slope"
+    ],
+    "Styles/TableStyles/SurfaceUserDefinedContourTableStyles": [
+      "User Defined Contours"
+    ],
+    "Styles/TableStyles/SurfaceWatershedTableStyles": [
+      "Watershed"
+    ],
+    "Styles/ViewFrameStyles": [
+      "Basic"
+    ]
+  },
+  "autocad": {
+    "layers": [
+      "0",
+      "A-BLDG",
+      "A-BLDG-FPRT",
+      "A-BLDG-SITE",
+      "A-BLDG-UTIL",
+      "A-PROP-LINE",
+      "C-ANNO",
+      "C-ANNO-MATC",
+      "C-ANNO-MATC-PATT",
+      "C-ANNO-MATC-TEXT",
+      "C-ANNO-TABL",
+      "C-ANNO-TABL-PATT",
+      "C-ANNO-TABL-TEXT",
+      "C-ANNO-TABL-TITL",
+      "C-ANNO-TABL-TTBL",
+      "C-ANNO-VFRM",
+      "C-ANNO-VFRM-TEXT",
+      "C-BRDG-ABUTMENT",
+      "C-BRDG-DECK",
+      "C-BRDG-FOUNDATION",
+      "C-BRDG-GENERICOBJECT",
+      "C-BRDG-GIRDER",
+      "C-BRDG-PIER",
+      "C-ESMT-ROAD",
+      "C-HYDR-CTCH",
+      "C-HYDR-CTCH-BNDY",
+      "C-HYDR-CTCH-DSPT",
+      "C-HYDR-CTCH-FPTH",
+      "C-HYDR-CTCH-FPTH-TEXT",
+      "C-HYDR-CTCH-FSPT",
+      "C-HYDR-CTCH-HDPT",
+      "C-HYDR-CTCH-TEXT",
+      "C-HYDR-TEXT",
+      "C-PROP-BNDY",
+      "C-PROP-BRNG",
+      "C-PROP-LINE",
+      "C-PROP-LINE-TEXT",
+      "C-PROP-LOTS",
+      "C-PROP-PATT",
+      "C-PROP-RSRV",
+      "C-PROP-TEXT",
+      "C-RAIL-CANT-VIEW-CNTR",
+      "C-RAIL-CANT-VIEW-EQLB",
+      "C-RAIL-CANT-VIEW-LEFT",
+      "C-RAIL-CANT-VIEW-RGHT",
+      "C-RAIL-CANT-VIEW-TEXT",
+      "C-RAIL-CANT-VIEW-TICK",
+      "C-RAIL-CANT-VIEW-TITL",
+      "C-RAIL-CANT-VIEW-TTLB",
+      "C-RAIL-TURNOUT",
+      "C-ROAD",
+      "C-ROAD-ASSM",
+      "C-ROAD-ASSM-BLIN",
+      "C-ROAD-ASSM-OFFS",
+      "C-ROAD-ASSM-TEXT",
+      "C-ROAD-BRNG",
+      "C-ROAD-CNTR",
+      "C-ROAD-CNTR-N",
+      "C-ROAD-CORR",
+      "C-ROAD-CORR-BNDY",
+      "C-ROAD-CORR-PATT",
+      "C-ROAD-CURV",
+      "C-ROAD-FEAT",
+      "C-ROAD-INTS",
+      "C-ROAD-INTS-TEXT",
+      "C-ROAD-LABL",
+      "C-ROAD-LINE",
+      "C-ROAD-LINE-EXTN",
+      "C-ROAD-LINK",
+      "C-ROAD-LINK-TEXT",
+      "C-ROAD-MARK",
+      "C-ROAD-MASS-LINE",
+      "C-ROAD-MASS-LINE-FREE",
+      "C-ROAD-MASS-LINE-OVER",
+      "C-ROAD-MASS-VIEW",
+      "C-ROAD-MASS-VIEW-GRID-MAJR",
+      "C-ROAD-MASS-VIEW-GRID-MINR",
+      "C-ROAD-MASS-VIEW-TEXT",
+      "C-ROAD-MASS-VIEW-TITL",
+      "C-ROAD-MASS-VIEW-TTLB",
+      "C-ROAD-PROF",
+      "C-ROAD-PROF-ASMC",
+      "C-ROAD-PROF-CURV",
+      "C-ROAD-PROF-DIAG",
+      "C-ROAD-PROF-GRID",
+      "C-ROAD-PROF-GRID-GEOM",
+      "C-ROAD-PROF-GRID-MAJR",
+      "C-ROAD-PROF-GRID-MINR",
+      "C-ROAD-PROF-LABL",
+      "C-ROAD-PROF-LINE",
+      "C-ROAD-PROF-LINE-EXTN",
+      "C-ROAD-PROF-LTOF",
+      "C-ROAD-PROF-PARB",
+      "C-ROAD-PROF-PNTS",
+      "C-ROAD-PROF-PROJ",
+      "C-ROAD-PROF-PROP",
+      "C-ROAD-PROF-RTOF",
+      "C-ROAD-PROF-STAN-GEOM",
+      "C-ROAD-PROF-STAN-MAJR",
+      "C-ROAD-PROF-STAN-MINR",
+      "C-ROAD-PROF-TEXT",
+      "C-ROAD-PROF-TICK",
+      "C-ROAD-PROF-TITL",
+      "C-ROAD-PROF-TTLB",
+      "C-ROAD-PROF-VIEW",
+      "C-ROAD-SAMP",
+      "C-ROAD-SAMP-TEXT",
+      "C-ROAD-SECT",
+      "C-ROAD-SECT-BUFR",
+      "C-ROAD-SECT-DIAG",
+      "C-ROAD-SECT-GRID",
+      "C-ROAD-SECT-LABL",
+      "C-ROAD-SECT-N",
+      "C-ROAD-SECT-PROJ",
+      "C-ROAD-SECT-TABL",
+      "C-ROAD-SECT-TEXT",
+      "C-ROAD-SECT-TICK",
+      "C-ROAD-SECT-TITL",
+      "C-ROAD-SECT-TTLB",
+      "C-ROAD-SELV-VIEW",
+      "C-ROAD-SELV-VIEW-TEXT",
+      "C-ROAD-SELV-VIEW-TICK",
+      "C-ROAD-SELV-VIEW-TITL",
+      "C-ROAD-SELV-VIEW-TTLB",
+      "C-ROAD-SGHT-EYE-PATH",
+      "C-ROAD-SGHT-LIMT-LINE",
+      "C-ROAD-SGHT-OBST-AREA",
+      "C-ROAD-SGHT-OBST-LINE",
+      "C-ROAD-SGHT-OBST-PATH",
+      "C-ROAD-SGHT-VIS-LINE",
+      "C-ROAD-SHAP",
+      "C-ROAD-SHAP-PATT",
+      "C-ROAD-SPIR",
+      "C-ROAD-STAN",
+      "C-ROAD-STAN-MAJR",
+      "C-ROAD-STAN-MINR",
+      "C-ROAD-TABL",
+      "C-ROAD-TEXT",
+      "C-SSWR-CNTR",
+      "C-SSWR-PIPE",
+      "C-SSWR-PIPE-PATT",
+      "C-SSWR-PROF",
+      "C-SSWR-STRC",
+      "C-SSWR-STRC-PATT",
+      "C-SSWR-TEXT",
+      "C-STRM-CNTR",
+      "C-STRM-PIPE",
+      "C-STRM-PIPE-PATT",
+      "C-STRM-PIPE-TEXT",
+      "C-STRM-PROF",
+      "C-STRM-SCTN",
+      "C-STRM-STRC",
+      "C-STRM-STRC-PATT",
+      "C-STRM-TABL",
+      "C-STRM-TEXT",
+      "C-TINN",
+      "C-TINN-BNDY",
+      "C-TINN-VIEW",
+      "C-TOPO-CONT-TEXT",
+      "C-TOPO-CONT-TEXT-N",
+      "C-TOPO-FEAT",
+      "C-TOPO-GRAD",
+      "C-TOPO-GRAD-CUTS",
+      "C-TOPO-GRAD-FILL",
+      "C-TOPO-GRAD-TEXT",
+      "C-TOPO-MAJR",
+      "C-TOPO-MAJR-N",
+      "C-TOPO-MINR",
+      "C-TOPO-MINR-N",
+      "C-TOPO-TEXT",
+      "C-TOPO-USER",
+      "C-TOPO-WDRP",
+      "C-TOPO-WSHD",
+      "C-TOPO-WSHD-TEXT",
+      "C-WATR-APPT",
+      "C-WATR-APPT-PATT",
+      "C-WATR-CNTR",
+      "C-WATR-FITT",
+      "C-WATR-FITT-PATT",
+      "C-WATR-PIPE",
+      "C-WATR-PIPE-PATT",
+      "C-WATR-PROF",
+      "C-WATR-SCTN",
+      "C-WATR-TABL",
+      "C-WATR-TEXT",
+      "Defpoints",
+      "V-BLDG-OTLN",
+      "V-CTRL-BMRK",
+      "V-CTRL-HCPT",
+      "V-CTRL-LINE-DIRC",
+      "V-CTRL-LINE-NETW",
+      "V-CTRL-LINE-SHOT",
+      "V-CTRL-NODE-KNOW",
+      "V-CTRL-NODE-SHOT",
+      "V-CTRL-NODE-UNKN",
+      "V-CTRL-TRAV",
+      "V-CTRL-TRAV-ERRO",
+      "V-CTRL-VCPT",
+      "V-NODE",
+      "V-NODE-BNDY",
+      "V-NODE-BORE",
+      "V-NODE-NGAS",
+      "V-NODE-POLE",
+      "V-NODE-SIGN",
+      "V-NODE-SSWR",
+      "V-NODE-STRM",
+      "V-NODE-TEXT",
+      "V-NODE-TREE",
+      "V-NODE-WATR",
+      "V-ROAD-CNTR",
+      "V-ROAD-CURB",
+      "V-SITE-FNCE",
+      "V-SITE-SCAN",
+      "V-SITE-VEGE",
+      "V-SURV-FIGR",
+      "V-SURV-LABL",
+      "V-SURV-LINE",
+      "V-SURV-NTWK"
+    ],
+    "linetypes": [
+      "ByBlock",
+      "ByLayer",
+      "CENTER",
+      "CENTER2",
+      "Continuous",
+      "DASHED",
+      "DASHED2",
+      "FENCELINE2",
+      "HIDDEN",
+      "PHANTOM",
+      "PHANTOM2"
+    ],
+    "text_styles": [
+      "",
+      "Annotative",
+      "S4",
+      "SHR",
+      "Standard"
+    ],
+    "dim_styles": [
+      "Annotative",
+      "Standard"
+    ],
+    "ucs": [],
+    "views": [],
+    "mleader_styles": [
+      "Standard"
+    ],
+    "table_styles": [
+      "Legend",
+      "Standard"
+    ],
+    "mline_styles": [
+      "Standard"
+    ],
+    "page_setups": [
+      "ISO A0",
+      "ISO A1",
+      "ISO A2",
+      "ISO A3",
+      "ISO A4"
+    ],
+    "layouts": [
+      "Layout1",
+      "Layout2",
+      "Model"
+    ],
+    "blocks": {
+      "named": [
+        "_ClosedBlank",
+        "_ClosedFilled",
+        "_CrowsFoot-End",
+        "_CrowsFoot-Start",
+        "_Wipeout_Circle",
+        "AeccArrow",
+        "AeccSectionMark",
+        "AeccSectionPntr",
+        "AeccTickCircle",
+        "AeccTickLine",
+        "AeccTickTriangle",
+        "bde80391-22db-46c8-966a-1af27977691c",
+        "bde80391-22db-46c8-966a-1af27977691c_3",
+        "Benchmark",
+        "bound",
+        "Catch Basin",
+        "Drainage MH",
+        "Drill Hole",
+        "Existing Hyd",
+        "Flared End Section - Plan",
+        "Flared End Section - Profile",
+        "FullSuperLeftDownEmpty",
+        "FullSuperLeftUpEmpty",
+        "FullSuperRightDownEmpty",
+        "FullSuperRightUpEmpty",
+        "Gas Valve",
+        "Guy Pole",
+        "HighPoint",
+        "Hydrant-Elevation",
+        "Iron Pin",
+        "LowPoint",
+        "Marker Pnt",
+        "PRESSUREPARTERRORBLOCK",
+        "Proposed Hyd",
+        "Sewer Manhole",
+        "Shrub 2",
+        "Single Pole Sign",
+        "STA",
+        "Station Mark",
+        "Storm Manhole",
+        "SuperLeftDownEmpty",
+        "SuperLeftUpEmpty",
+        "SuperRightDownEmpty",
+        "SuperRightUpEmpty",
+        "Test Pit",
+        "Tree 6",
+        "Tree-Deciduous",
+        "Tree-Evergreen",
+        "Utility Pole",
+        "Water Shutoff",
+        "Water Valve",
+        "Well"
+      ],
+      "anonymous_count": 4
+    }
+  },
+  "summary": {
+    "civil3d_collections": 135,
+    "civil3d_styles": 488,
+    "civil3d_unreadable": 0,
+    "autocad_layers": 218,
+    "autocad_linetypes": 11,
+    "autocad_text_styles": 5,
+    "autocad_dim_styles": 2,
+    "autocad_ucs": 0,
+    "autocad_views": 0,
+    "autocad_mleader_styles": 1,
+    "autocad_table_styles": 2,
+    "autocad_mline_styles": 1,
+    "autocad_page_setups": 5,
+    "autocad_layouts": 3,
+    "autocad_blocks": {
+      "named": 52,
+      "anonymous": 4
+    }
+  },
+  "diagnostics": {
+    "name_strategy_used": {
+      "readable_property": 488,
+      "transaction": 236
+    },
+    "first_errors": [
+      {
+        "strategy": "transaction",
+        "type": "TypeError",
+        "message": "property cannot be read",
+        "trace": "Traceback (most recent call last):\n  File \"<string>\", line 116, in name_of\n  File \"<string>\", line 69, in _by_transaction\nTypeError: property cannot be read\n"
+      },
+      {
+        "strategy": "transaction",
+        "type": "TypeError",
+        "message": "property cannot be read",
+        "trace": "Traceback (most recent call last):\n  File \"<string>\", line 116, in name_of\n  File \"<string>\", line 69, in _by_transaction\nTypeError: property cannot be read\n"
+      }
+    ]
+  }
+}

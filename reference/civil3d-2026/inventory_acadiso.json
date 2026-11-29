@@ -1,0 +1,680 @@
+{
+  "source": {
+    "drawing": "Drawing2.dwg",
+    "acad_version": "25.1.0.0",
+    "exported_at": "2026-11-29T15:52:52",
+    "tool": "zero_inventory 0.1.2"
+  },
+  "civil3d": {
+    "Styles/AlignmentDesignCheckSets": [
+      "Standard"
+    ],
+    "Styles/AlignmentStyles": [
+      "Standard"
+    ],
+    "Styles/AssemblyStyles": [
+      "Standard"
+    ],
+    "Styles/BandStyles/ProfileViewHorizontalGeometryBandStyles": [
+      "Standard"
+    ],
+    "Styles/BandStyles/ProfileViewPipeNetworkBandStyles": [
+      "Standard"
+    ],
+    "Styles/BandStyles/ProfileViewProfileDataBandStyles": [
+      "Standard"
+    ],
+    "Styles/BandStyles/ProfileViewSectionalDataBandStyles": [
+      "Standard"
+    ],
+    "Styles/BandStyles/ProfileViewSuperElevationBandStyles": [
+      "Standard"
+    ],
+    "Styles/BandStyles/ProfileViewVerticalGeometryBandStyles": [
+      "Standard"
+    ],
+    "Styles/BandStyles/SectionViewSectionDataBandStyles": [
+      "Standard"
+    ],
+    "Styles/BandStyles/SectionViewSegmentsBandStyles": [
+      "Standard"
+    ],
+    "Styles/BuildingSiteStyles": [
+      "Standard"
+    ],
+    "Styles/CantViewStyles": [
+      "Standard"
+    ],
+    "Styles/CatchmentStyles": [
+      "Standard"
+    ],
+    "Styles/CodeSetStyles": [
+      "Standard"
+    ],
+    "Styles/CorridorStyles": [
+      "Standard"
+    ],
+    "Styles/FeatureLineStyles": [
+      "Center Rail Line",
+      "Platform Edge",
+      "Standard",
+      "Top Rail Line"
+    ],
+    "Styles/GradingCriteriaSets": [
+      "Standard Set"
+    ],
+    "Styles/GradingStyles": [
+      "Standard"
+    ],
+    "Styles/GroupPlotStyles": [
+      "Standard"
+    ],
+    "Styles/InterferenceStyles": [
+      "Standard"
+    ],
+    "Styles/IntersectionStyles": [
+      "Standard"
+    ],
+    "Styles/LabelSetStyles/AlignmentLabelSetStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelSetStyles/ProfileLabelSetStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelSetStyles/SectionLabelSetStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/CantCriticalPointsLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/CurveLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/DesignSpeedLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/GeometryPointLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/LineLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/MajorStationLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/MinorStationLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/PointOfIntersectionLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/SpiralLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/StationEquationLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/StationOffsetLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/SuperelevationCriticalPointsLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/TangentIntersectionLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/AlignmentLabelStyles/VerticalGeometryPointLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/CatchmentLabelStyles/AreaLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/CatchmentLabelStyles/FlowSegmentLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralCurveLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralLineLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralLinkLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralMarkerLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralNoteLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/GeneralShapeLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/IntersectionLabelStyles/LocationLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/MatchLineLabelStyles/LeftLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/MatchLineLabelStyles/RightLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ParcelLabelStyles/AreaLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ParcelLabelStyles/CurveLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ParcelLabelStyles/LineLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/PipeLabelStyles/CrossProfileLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/PipeLabelStyles/CrossSectionLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/PipeLabelStyles/PlanProfileLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/PointLabelStyles/LabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/CurveLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/GradeBreadLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/GradeBreakLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/HorizontalGeometryPointLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/LineLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/MajorStationLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileLabelStyles/MinorStationLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileViewLabelStyles/DepthLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProfileViewLabelStyles/StationElevationLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProjectionLabelStyles/ProfileViewProjectionLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ProjectionLabelStyles/SectionViewProjectionLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SampleLineLabelStyles/LabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionLabelStyles/CorridorPointLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionLabelStyles/GradeBreakLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionLabelStyles/MajorOffsetLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionLabelStyles/MinorOffsetLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionLabelStyles/SegmentLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionViewLabelStyles/GradeLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SectionViewLabelStyles/OffsetElevationLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/StructureLabelStyles/LabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SurfaceLabelStyles/ContourLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SurfaceLabelStyles/SlopeLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SurfaceLabelStyles/SpotElevationLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/SurfaceLabelStyles/WatershedLabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LabelStyles/ViewFrameLabelStyles/LabelStyles": [
+      {
+        "name": "Standard",
+        "children": []
+      }
+    ],
+    "Styles/LinkStyles": [
+      "Standard"
+    ],
+    "Styles/MarkerStyles": [
+      "Standard"
+    ],
+    "Styles/MassHaulLineStyles": [
+      "Standard"
+    ],
+    "Styles/MassHaulViewStyles": [
+      "Standard"
+    ],
+    "Styles/MatchLineStyles": [
+      "Standard"
+    ],
+    "Styles/ParcelStyles": [
+      "Standard"
+    ],
+    "Styles/PartsListSet": [
+      "Standard"
+    ],
+    "Styles/PipeRuleSetStyles": [
+      "Standard"
+    ],
+    "Styles/PipeStyles": [
+      "Standard"
+    ],
+    "Styles/PointCloudStyles": [],
+    "Styles/PointStyles": [
+      "Standard"
+    ],
+    "Styles/ProfileDesignCheckSets": [
+      "Standard"
+    ],
+    "Styles/ProfileStyles": [
+      "Standard"
+    ],
+    "Styles/ProfileViewBandSetStyles": [
+      "Standard"
+    ],
+    "Styles/ProfileViewStyles": [
+      "Standard"
+    ],
+    "Styles/ProjectionStyles": [
+      "Standard"
+    ],
+    "Styles/QuantityTakeoffCriterias": [
+      "Standard"
+    ],
+    "Styles/SampleLineStyles": [
+      "Standard"
+    ],
+    "Styles/SectionStyles": [
+      "Standard"
+    ],
+    "Styles/SectionViewBandSetStyles": [
+      "Standard"
+    ],
+    "Styles/SectionViewStyles": [
+      "Standard"
+    ],
+    "Styles/ShapeStyles": [
+      "Standard"
+    ],
+    "Styles/SheetStyles": [
+      "Standard"
+    ],
+    "Styles/SlopePatternStyles": [
+      "Standard"
+    ],
+    "Styles/StructureRuleSetStyles": [
+      "Standard"
+    ],
+    "Styles/StructureStyles": [
+      "Standard"
+    ],
+    "Styles/SuperelevationViewStyles": [
+      "Standard"
+    ],
+    "Styles/SurfaceStyles": [
+      "Standard"
+    ],
+    "Styles/SurveyFigureStyles": [
+      "Standard"
+    ],
+    "Styles/SurveyNetworkStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/AlignmentCurveTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/AlignmentLineTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/AlignmentSegmentTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/AlignmentSpiralTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/ParcelAreaTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/ParcelCurveTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/ParcelLineTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/ParcelSegmentTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/PipeTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/PointTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/QuantityTakeoffMaterialTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/QuantityTakeoffTotalVolumeTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/SectionViewMaterialTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/SectionViewTotalVolumeTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/StructureTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/SurfaceContourTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/SurfaceDirectionTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/SurfaceElevationTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/SurfaceSlopeArrowContourTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/SurfaceSlopeTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/SurfaceUserDefinedContourTableStyles": [
+      "Standard"
+    ],
+    "Styles/TableStyles/SurfaceWatershedTableStyles": [
+      "Standard"
+    ],
+    "Styles/ViewFrameStyles": [
+      "Standard"
+    ]
+  },
+  "autocad": {
+    "layers": [
+      "0"
+    ],
+    "linetypes": [
+      "ByBlock",
+      "ByLayer",
+      "Continuous",
+      "DASHED2"
+    ],
+    "text_styles": [
+      "Annotative",
+      "Legend",
+      "Standard"
+    ],
+    "dim_styles": [
+      "Annotative",
+      "ISO-25",
+      "Standard"
+    ],
+    "ucs": [],
+    "views": [],
+    "mleader_styles": [
+      "Annotative",
+      "Standard"
+    ],
+    "table_styles": [
+      "Legend",
+      "Standard"
+    ],
+    "mline_styles": [
+      "Standard"
+    ],
+    "page_setups": [],
+    "layouts": [
+      "Layout1",
+      "Layout2",
+      "Model"
+    ],
+    "blocks": {
+      "named": [],
+      "anonymous_count": 2
+    }
+  },
+  "summary": {
+    "civil3d_collections": 135,
+    "civil3d_styles": 137,
+    "civil3d_unreadable": 0,
+    "autocad_layers": 1,
+    "autocad_linetypes": 4,
+    "autocad_text_styles": 3,
+    "autocad_dim_styles": 3,
+    "autocad_ucs": 0,
+    "autocad_views": 0,
+    "autocad_mleader_styles": 2,
+    "autocad_table_styles": 2,
+    "autocad_mline_styles": 1,
+    "autocad_page_setups": 0,
+    "autocad_layouts": 3,
+    "autocad_blocks": {
+      "named": 0,
+      "anonymous": 2
+    }
+  },
+  "diagnostics": {
+    "name_strategy_used": {
+      "readable_property": 137,
+      "transaction": 11
+    },
+    "first_errors": [
+      {
+        "strategy": "transaction",
+        "type": "TypeError",
+        "message": "property cannot be read",
+        "trace": "Traceback (most recent call last):\n  File \"<string>\", line 116, in name_of\n  File \"<string>\", line 69, in _by_transaction\nTypeError: property cannot be read\n"
+      },
+      {
+        "strategy": "transaction",
+        "type": "TypeError",
+        "message": "property cannot be read",
+        "trace": "Traceback (most recent call last):\n  File \"<string>\", line 116, in name_of\n  File \"<string>\", line 69, in _by_transaction\nTypeError: property cannot be read\n"
+      }
+    ]
+  }
+}

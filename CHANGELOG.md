@@ -11,3 +11,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - `tools/wbs_importer`: WBS spreadsheet importer with mapping file, overrides and report.
 - `tools/dictionary_check`: prototype validator.
 - `docs/en/architecture.md` (draft).
+- `tools/civil3d_inventory`: Dynamo (CPython3) script that dumps the style collections and AutoCAD tables of a drawing to JSON (template manifest prototype).
