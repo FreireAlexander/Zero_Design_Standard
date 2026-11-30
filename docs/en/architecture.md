@@ -50,16 +50,24 @@ Out of scope: a CAD platform of its own, Revit templates, changes to cost estima
 ### 3.1 Dictionary (`dictionary.json`)
 Single source of truth. Defined by `schemas/dictionary.schema.json`.
 
-- **config**: prefix (e.g. `ZERO_`), vocabulary language, separators, sketch-style prefix, null-style name, short-form rule.
+- **config**: prefix (e.g. `ZERO_`), vocabulary language, separators, system layers, sketch-style prefix, null-style name, short-form rule.
 - **states**: lifecycle modifiers (existing, demolition, …); no state = new design.
+- **vocabularies**: named lists of specifications shared by several roots (e.g. network types).
 - **roots**: one entry per concept. Key fields:
   - `id` — stable technical key, never renamed;
   - `readable` — root of the human-readable name in the office language;
-  - `kind` — `physical` (has quantities), `design` (alignment, profile, surface…), `annotation`;
+  - `kind` — `physical` (has quantities), `design` (alignment, profile, surface…), `annotation`, `auxiliary` (drawing-support layers kept as they are);
+  - `prefixed` — `false` for layers without the organization prefix (external references);
   - `wbs_path` — reference into the WBS catalog, or `null`;
-  - `short` — explicit short form; when `null` it is derived from `wbs_path`;
-  - `civil3d.object_types`, `civil3d.codes`, `parts`, `states_allowed`;
-  - `pset`, `cost_item`, `legacy_layers`, `status` (`draft` → `review` → `approved` → `deprecated`).
+  - `short` — explicit short form; when `null` it is derived from `wbs_path` (required for physical roots without WBS);
+  - `specs`, `parts` (nested, each with its own specifications), `modifiers`, `counter`, `states_allowed`;
+  - `civil3d.object_types`, `civil3d.codes`, `pset`, `cost_item`, `status`.
+- **legacy**: migration map, one entry per old layer: `map`, `merge`, `replace`, `keep` or `remove`, with the new name.
+- **layers**: read-only layer appearance extracted from the template DWG (the DWG is where appearance is authored).
+
+Every vocabulary item (root, part, specification, modifier, state) has a status: `draft` (accepted
+with a "pending" notice), `approved` or `deprecated`, so the vocabulary can grow while the
+template is built.
 
 The dictionary stores **references, not copies**: descriptions live in the WBS catalog, so a
 change in the WBS source does not require editing the dictionary.
@@ -74,7 +82,7 @@ Two forms per name, converted by the translator:
 
 Readable grammar: `_` separates **segments** (macro → micro), `-` adds a **specification**,
 `--` adds a **modifier**; the last modifier is the **state**. Style names starting with `_` are
-**sketch styles** (working only). The **null style** displays nothing and exists for every object type; it is named with a double underscore (e.g. `__Empty`) so it is listed first in Civil 3D drop-downs, and it is the only underscore style allowed in delivery (export uses it to hide what must not be exported).
+**sketch styles** (working only). The **null style** displays nothing and exists for every object type; it is named with a double underscore (e.g. `__Vuoto`) so it is listed first in Civil 3D drop-downs, and it is the only underscore style allowed in delivery (export uses it to hide what must not be exported).
 
 Short form *(proposed)*: WBS codes along the path, joined with `-`, skipping levels that can be
 deduced (configurable in `config.short_form.wbs_levels`). Ambiguous derivations are rejected by

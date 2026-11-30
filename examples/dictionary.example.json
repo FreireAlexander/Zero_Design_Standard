@@ -1,20 +1,94 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "config": {
     "prefix": "ZERO_",
-    "language": "en",
+    "language": "it",
     "separators": { "segment": "_", "specification": "-", "modifier": "--" },
+    "system_layers": ["0", "Defpoints"],
     "sketch_style_prefix": "_",
-    "null_style_name": "__Empty",
+    "null_style_name": "__Vuoto",
     "short_form": { "wbs_levels": ["discipline", "category", "element", "type"], "joiner": "-" }
   },
   "states": [
-    { "code": "EXI", "label": { "en": "Existing" } },
-    { "code": "DEM", "label": { "en": "Demolition" } }
+    { "code": "ESI", "label": { "it": "Esistente", "en": "Existing" } },
+    { "code": "DEM", "label": { "it": "Demolizione", "en": "Demolition" } },
+    { "code": "CHI", "label": { "it": "Da chiudere", "en": "To be closed" }, "status": "draft", "notes": "Example of a proposed state" }
   ],
+  "vocabularies": {
+    "network_types": [
+      "Fognatura nera",
+      "Smaltimento acque",
+      { "name": "Teleriscaldamento", "status": "draft" }
+    ]
+  },
   "roots": [
-    { "id": "alignment", "readable": "Alignment", "kind": "design", "wbs_path": null, "short": "DS-ALN", "civil3d": { "object_types": ["Alignment"] }, "parts": ["Label"], "status": "draft" },
-    { "id": "curb", "readable": "Curb", "kind": "physical", "wbs_path": "RD/CRB/GEN", "civil3d": { "object_types": ["CorridorShape", "FeatureLine"], "codes": ["CurbTop", "CurbDatum"] }, "states_allowed": ["EXI", "DEM"], "status": "draft" },
-    { "id": "manhole", "readable": "Manhole", "kind": "physical", "wbs_path": "DR/MHL/GEN", "civil3d": { "object_types": ["Structure"] }, "status": "draft" }
-  ]
+    {
+      "id": "alignment", "readable": "Asse", "kind": "design", "wbs_path": null, "short": "DS-ASS",
+      "civil3d": { "object_types": ["Alignment"] },
+      "parts": [ { "name": "Etichetta", "status": "approved" } ],
+      "states_allowed": [],
+      "status": "draft"
+    },
+    {
+      "id": "surface", "readable": "Superficie", "kind": "design", "wbs_path": null,
+      "civil3d": { "object_types": ["Surface"] },
+      "parts": [
+        { "name": "Bordo", "status": "approved" },
+        { "name": "Curva principale", "status": "approved", "states_allowed": ["ESI"] },
+        { "name": "Etichetta", "status": "approved" }
+      ],
+      "states_allowed": ["ESI"],
+      "status": "draft"
+    },
+    {
+      "id": "curb", "readable": "Cordolo", "kind": "physical", "wbs_path": "RD/CRB/GEN",
+      "specs": { "terms": ["15x25", { "name": "Secondo tipo", "status": "draft" }, "Sormontabile"] },
+      "modifiers": ["A raso"],
+      "civil3d": { "object_types": ["CorridorShape", "FeatureLine"], "codes": ["TopCordolo", "DatumCordolo"] },
+      "states_allowed": ["ESI", "DEM"],
+      "status": "draft"
+    },
+    {
+      "id": "network", "readable": "Rete", "kind": "design", "wbs_path": null,
+      "specs": { "from": ["network_types"], "required": true },
+      "parts": [
+        { "name": "Condotta", "status": "approved", "parts": [ { "name": "Etichetta", "status": "approved" } ] },
+        { "name": "Pozzetto", "status": "approved", "parts": [ { "name": "Etichetta", "status": "approved" } ] }
+      ],
+      "civil3d": { "object_types": ["PipeNetwork", "Pipe", "Structure"] },
+      "status": "draft"
+    },
+    {
+      "id": "utility", "readable": "Sottoservizio", "kind": "physical", "wbs_path": null, "short": "SS",
+      "specs": { "from": ["network_types"], "required": true },
+      "parts": [ { "name": "Etichetta", "status": "approved" } ],
+      "status": "draft"
+    },
+    {
+      "id": "street_lighting", "readable": "IP", "kind": "physical", "wbs_path": "IE/ILP",
+      "parts": [
+        { "name": "Palo", "status": "approved" },
+        { "name": "Pozzetto", "status": "approved", "specs": { "terms": ["Rompitratta"] } },
+        { "name": "Linea", "status": "approved" }
+      ],
+      "counter": true,
+      "status": "draft"
+    },
+    { "id": "no_plot", "readable": "No stampa", "kind": "auxiliary", "wbs_path": null, "status": "approved" },
+    {
+      "id": "xref", "readable": "XR", "kind": "auxiliary", "prefixed": false, "wbs_path": null,
+      "parts": [ { "name": "Cartiglio", "status": "approved" }, { "name": "Rilievo", "status": "approved" } ],
+      "status": "approved"
+    }
+  ],
+  "legacy": [
+    { "name": "OLD_Kerb 15x25", "action": "map", "target": "ZERO_Cordolo-15x25" },
+    { "name": "OLD_Kerb flush", "action": "map", "target": "ZERO_Cordolo-15x25--A raso" },
+    { "name": "OLD-TOPO-MAJOR", "action": "replace", "target": "ZERO_Superficie_Curva principale", "reason": "Old Civil 3D layer; function moves to a part layer" },
+    { "name": "OLD_Kerbs", "action": "merge", "target": "ZERO_Cordolo", "reason": "Duplicate" },
+    { "name": "OLD_Misc", "action": "remove", "reason": "Generic, no meaning" }
+  ],
+  "layers": {
+    "ZERO_Cordolo-15x25": { "color": 3, "linetype": "Continuous", "lineweight": "default", "plot": true, "source": "Zero_Template.dwg 2026-11-30" }
+  }
 }

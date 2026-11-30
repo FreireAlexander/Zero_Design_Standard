@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 ## [Unreleased]
 
+### Changed
+- `schemas/dictionary.schema.json` 0.2.0 (breaking): `auxiliary` kind and `prefixed`; `system_layers`; shared `vocabularies`;
+  parts as nested objects with their own specifications; `specs`, `modifiers` and `counter` per root; `draft`/`approved`/`deprecated`
+  status on every vocabulary item; top-level `legacy` map (`map`, `merge`, `replace`, `keep`, `remove`) replaces `legacy_layers`;
+  read-only `layers` (appearance extracted from the template DWG); `short` required only for physical roots without WBS.
+- `examples/dictionary.example.json` in Italian (template vocabulary), schema 0.2.0.
+- `tools/dictionary_check` 0.2: name parser for the naming grammar; checks legacy targets and layer keys against the vocabulary;
+  `--names` reports a list of layer names as ok, pending, new or invalid.
+
 ### Added
 - Repository structure, README and conventions.
 - `schemas/dictionary.schema.json` and `schemas/wbs_catalog.schema.json` (v0.1 drafts).

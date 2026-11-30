@@ -2,21 +2,38 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/FreireAlexander/Zero_Design_Standard/schemas/dictionary.schema.json",
   "title": "Zero dictionary",
-  "description": "Single source of truth for names: roots, readable and short forms, states, Civil 3D codes and links to WBS, property sets and cost items. Layers and style names are generated from it.",
+  "description": "Single source of truth for names: roots, parts, specifications, states, Civil 3D codes, legacy mapping and links to WBS, property sets and cost items. Layer and style names are generated from it. Layer appearance is authored in the template DWG and only recorded here (read-only).",
   "type": "object",
   "required": ["schema_version", "config", "states", "roots"],
   "additionalProperties": false,
   "properties": {
-    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "schema_version": { "type": "string", "pattern": "^0\\.2\\.\\d+$" },
     "config": { "$ref": "#/$defs/config" },
     "states": {
       "description": "Lifecycle states, appended as the last modifier of a readable name. No state = new design.",
       "type": "array",
       "items": { "$ref": "#/$defs/state" }
     },
+    "vocabularies": {
+      "description": "Named lists of specifications shared by several roots (e.g. network types used by both the Civil 3D network and the 2D utility drawing).",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+      "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/term" } }
+    },
     "roots": {
       "type": "array",
       "items": { "$ref": "#/$defs/root" }
+    },
+    "legacy": {
+      "description": "Migration map from old layer names to new readable names (one entry per old layer).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/legacy_entry" }
+    },
+    "layers": {
+      "description": "READ-ONLY. Layer appearance extracted from the template DWG (never edited by hand). Keys are full layer names.",
+      "readOnly": true,
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/layer_props" }
     }
   },
   "$defs": {
@@ -26,6 +43,32 @@
       "patternProperties": { "^[a-z]{2}$": { "type": "string", "minLength": 1 } },
       "additionalProperties": false,
       "minProperties": 1
+    },
+    "status": {
+      "description": "draft: proposed, accepted by the validator with a 'pending' notice; approved: part of the standard; deprecated: kept only to read old drawings.",
+      "enum": ["draft", "approved", "deprecated"]
+    },
+    "word": {
+      "description": "A name token in the configured language. Spaces and dots allowed; separators (_ and -) and forbidden layer characters are not.",
+      "type": "string",
+      "pattern": "^[^<>/\\\\\":;?*|,='\\[\\]~_-]+$"
+    },
+    "term": {
+      "description": "A vocabulary entry (specification, part or modifier). A plain string is shorthand for an approved term.",
+      "oneOf": [
+        { "$ref": "#/$defs/word" },
+        {
+          "type": "object",
+          "required": ["name", "status"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "$ref": "#/$defs/word" },
+            "status": { "$ref": "#/$defs/status" },
+            "labels": { "$ref": "#/$defs/label" },
+            "notes": { "type": "string" }
+          }
+        }
+      ]
     },
     "config": {
       "type": "object",
@@ -52,15 +95,21 @@
             "modifier": { "const": "--" }
           }
         },
+        "system_layers": {
+          "description": "Layers that exist in every drawing and are never validated (e.g. 0, Defpoints).",
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["0", "Defpoints"]
+        },
         "sketch_style_prefix": {
           "description": "Style names starting with this are working (sketch) styles; flagged before delivery.",
           "type": "string",
           "default": "_"
         },
         "null_style_name": {
-          "description": "Style that displays nothing; present for every object type. Convention: double underscore (e.g. __Empty) so it is listed first in Civil 3D drop-downs; it is the only underscore style allowed in delivery.",
-          "pattern": "^__[^_].*$",
-          "type": "string"
+          "description": "Style that displays nothing; present for every object type. Convention: double underscore so it is listed first in Civil 3D drop-downs; it is the only underscore style allowed in delivery.",
+          "type": "string",
+          "pattern": "^__[^_].*$"
         },
         "wbs_catalog": {
           "description": "Relative path of the WBS catalog file the roots refer to (optional).",
@@ -88,8 +137,53 @@
       "additionalProperties": false,
       "properties": {
         "code": { "type": "string", "pattern": "^[A-Z]{3}$" },
-        "label": { "$ref": "#/$defs/label" }
+        "label": { "$ref": "#/$defs/label" },
+        "status": { "$ref": "#/$defs/status", "default": "approved" },
+        "notes": { "type": "string" }
       }
+    },
+    "specs": {
+      "description": "Allowed specifications: inline terms and/or references to shared vocabularies. Several may be chained in a name (Cordolo-15x25-Secondo tipo) in any order listed here.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "terms": { "type": "array", "items": { "$ref": "#/$defs/term" } },
+        "from": {
+          "description": "Names of shared vocabularies (keys of 'vocabularies').",
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "required": {
+          "description": "True when the name must carry a specification (e.g. Rete-<Tipo>).",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "part": {
+      "description": "A sub-segment after the root (Root_Part). Labels and style components are parts (D-018, D-022).",
+      "type": "object",
+      "required": ["name", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/word" },
+        "status": { "$ref": "#/$defs/status" },
+        "specs": { "$ref": "#/$defs/specs" },
+        "parts": {
+          "description": "Nested parts (e.g. Rete-<Tipo>_Condotta_Etichetta).",
+          "type": "array",
+          "items": { "$ref": "#/$defs/part" }
+        },
+        "states_allowed": { "$ref": "#/$defs/states_allowed" },
+        "notes": { "type": "string" }
+      }
+    },
+    "states_allowed": {
+      "description": "State codes this root or part may carry. Null = all states; empty list = none.",
+      "type": ["array", "null"],
+      "items": { "type": "string", "pattern": "^[A-Z]{3}$" },
+      "uniqueItems": true
     },
     "root": {
       "type": "object",
@@ -101,38 +195,43 @@
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
         },
-        "readable": {
-          "description": "Root of the readable form in the configured language. Spaces allowed; separators (_ and -) and forbidden layer characters are not.",
-          "type": "string",
-          "pattern": "^[^<>/\\\\\":;?*|,='\\[\\]~_-]+$"
-        },
+        "readable": { "$ref": "#/$defs/word" },
         "labels": { "$ref": "#/$defs/label" },
         "kind": {
-          "description": "physical: built element with quantities; design: Civil 3D design object (alignment, profile, surface); annotation: labels, tables, markers.",
-          "enum": ["physical", "design", "annotation"]
+          "description": "physical: built element with quantities; design: Civil 3D design object (alignment, profile, surface); annotation: labels, tables, markers; auxiliary: drawing-support layers kept as they are (no stampa, text, viewports, xrefs).",
+          "enum": ["physical", "design", "annotation", "auxiliary"]
+        },
+        "prefixed": {
+          "description": "False for layers that do not take the organization prefix (e.g. XR_ external references).",
+          "type": "boolean",
+          "default": true
         },
         "wbs_path": {
-          "description": "Path in the WBS catalog. Null when the root has no WBS (design objects, or gaps in the WBS).",
+          "description": "Path in the WBS catalog. Null when the root has no WBS (design and auxiliary roots, or gaps in the WBS).",
           "type": ["string", "null"],
           "pattern": "^[A-Z0-9]+(/[A-Z0-9]+)*$"
         },
         "short": {
-          "description": "Explicit short form. Leave null to derive it from wbs_path; required for roots without WBS.",
+          "description": "Explicit short form. Leave null to derive it from wbs_path; required for physical roots without WBS.",
           "type": ["string", "null"],
           "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$"
         },
-        "states_allowed": {
-          "description": "State codes this root may carry. Null = all states.",
-          "type": ["array", "null"],
-          "items": { "type": "string", "pattern": "^[A-Z]{3}$" },
-          "uniqueItems": true
-        },
+        "specs": { "$ref": "#/$defs/specs" },
         "parts": {
-          "description": "Sub-segments that may follow the root, e.g. Label.",
           "type": "array",
-          "items": { "type": "string" },
-          "uniqueItems": true
+          "items": { "$ref": "#/$defs/part" }
         },
+        "modifiers": {
+          "description": "Transversal attributes added with -- before the state (e.g. A raso).",
+          "type": "array",
+          "items": { "$ref": "#/$defs/term" }
+        },
+        "counter": {
+          "description": "True when the name may end a segment with --N (IP_Linea--1).",
+          "type": "boolean",
+          "default": false
+        },
+        "states_allowed": { "$ref": "#/$defs/states_allowed" },
         "civil3d": {
           "type": "object",
           "additionalProperties": false,
@@ -142,7 +241,8 @@
               "items": {
                 "enum": ["Alignment", "Profile", "ProfileView", "Surface", "Corridor", "CorridorShape", "CorridorLink",
                          "FeatureLine", "Grading", "PipeNetwork", "Pipe", "Structure", "PressureNetwork",
-                         "SampleLine", "SectionView", "Point", "Parcel", "Assembly", "Subassembly", "Label", "Other"]
+                         "SampleLine", "Section", "SectionView", "Point", "Parcel", "Assembly", "Subassembly",
+                         "Label", "Table", "Other"]
               },
               "uniqueItems": true
             },
@@ -162,23 +262,55 @@
           "description": "Link to the cost estimating item (e.g. a bill-of-quantities code).",
           "type": ["string", "null"]
         },
-        "legacy_layers": {
-          "description": "Old layer names that map to this root (migration).",
-          "type": "array",
-          "items": { "type": "string" },
-          "uniqueItems": true
-        },
-        "status": {
-          "enum": ["draft", "review", "approved", "deprecated"]
-        },
+        "status": { "$ref": "#/$defs/status" },
         "notes": { "type": "string" }
       },
       "allOf": [
         {
-          "if": { "properties": { "wbs_path": { "type": "null" } } },
+          "if": {
+            "properties": { "kind": { "const": "physical" }, "wbs_path": { "type": "null" } },
+            "required": ["kind", "wbs_path"]
+          },
           "then": { "required": ["short"], "properties": { "short": { "type": "string" } } }
         }
       ]
+    },
+    "legacy_entry": {
+      "type": "object",
+      "required": ["name", "action"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "description": "Old layer name, as found in drawings.", "type": "string" },
+        "action": {
+          "description": "map: renamed 1:1; merge: joins another layer's target; replace: its function moves to a part layer (old Civil 3D layers); keep: auxiliary layer kept as is; remove: deleted.",
+          "enum": ["map", "merge", "replace", "keep", "remove"]
+        },
+        "target": {
+          "description": "New full layer name (with prefix). Required unless action is remove.",
+          "type": "string"
+        },
+        "reason": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "action": { "const": "remove" } } },
+          "then": { "not": { "required": ["target"] } },
+          "else": { "required": ["target"] }
+        }
+      ]
+    },
+    "layer_props": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color": { "description": "ACI 1-255, or true color as #RRGGBB.", "oneOf": [ { "type": "integer", "minimum": 1, "maximum": 255 }, { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" } ] },
+        "linetype": { "type": "string" },
+        "lineweight": { "description": "mm, or \"default\".", "oneOf": [ { "type": "number", "minimum": 0, "maximum": 2.11 }, { "const": "default" } ] },
+        "plot": { "type": "boolean" },
+        "transparency": { "type": "integer", "minimum": 0, "maximum": 90 },
+        "description": { "type": "string" },
+        "source": { "description": "Where the values were extracted from (file name and date).", "type": "string" }
+      }
     }
   }
 }
