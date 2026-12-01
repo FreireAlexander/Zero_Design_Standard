@@ -13,6 +13,7 @@ the same toolkit can serve any design office.
 | `schemas/` | JSON Schemas of the **dictionary** (single source of truth for names) and of the **WBS catalog** | v0.1 draft |
 | `tools/wbs_importer/` | Reads a hierarchical WBS spreadsheet (`.xlsx`) and produces a normalized catalog plus a mapping report | v0.1 draft |
 | `tools/dictionary_check/` | Prototype validator: schema checks, broken WBS references, short-form uniqueness | v0.1 draft |
+| `tools/civil3d_manifest/` | Template manifest (Dynamo) and manifest comparison report | v0.1 draft (untested) |
 | `docs/en/` | Technical documentation (architecture, conventions) | in progress |
 | `src/` | Core library and Civil 3D plugin (C#/.NET) | planned (v0.2) |
 | `templates/` | Generic Civil 3D template (`.dwt`) | planned (v0.1) |

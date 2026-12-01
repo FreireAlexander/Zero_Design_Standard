@@ -15,6 +15,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
   `--names` reports a list of layer names as ok, pending, new or invalid.
 
 ### Added
+- `tools/civil3d_manifest`: `zero_manifest.py` 0.1.5 (Dynamo) writes a deterministic template manifest
+  (styles with properties, display and label components, drawing and feature settings, layer properties);
+  `manifest_diff.py` 0.1.0 compares two manifests and writes a Markdown report.
 - Repository structure, README and conventions.
 - `schemas/dictionary.schema.json` and `schemas/wbs_catalog.schema.json` (v0.1 drafts).
 - `tools/wbs_importer`: WBS spreadsheet importer with mapping file, overrides and report.
